@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Assistant | AI Emotion Intelligence Platform{% endblock %}
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Mental wellness AI assistant</p>
+  <h1>RAG-backed emotional guidance</h1>
+  <p>Ask about a message, a social post, or how to communicate with more empathy.</p>
+</section>
+
+<section class="chat-layout">
+  <div class="chat-window" id="chat-window">
+    <div class="message assistant">
+      <strong>EmotionIQ</strong>
+      <p>Share what you are feeling or paste a message you want to improve.</p>
+    </div>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask the emotion assistant..." autocomplete="off">
+    <button class="primary-button" type="submit">Send</button>
+  </form>
+  <aside class="wide-panel">
+    <span class="card-kicker">Assistant mode</span>
+    <p id="assistant-meta">Using local RAG guidance unless Ollama is enabled.</p>
+  </aside>
+</section>
+{% endblock %}

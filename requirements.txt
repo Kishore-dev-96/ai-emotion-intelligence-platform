@@ -1,0 +1,36 @@
+# Core Framework
+Flask==3.0.3
+gunicorn==21.2.0
+werkzeug==3.0.1
+python-dotenv==1.0.0
+
+# NLP & Sentiment Analysis
+vaderSentiment==3.3.2
+textblob==0.18.0.post0
+transformers==4.44.2
+torch>=2.2.0
+
+# Embeddings & Retrieval
+sentence-transformers==3.0.1
+faiss-cpu==1.8.0.post1
+
+# Toxicity Detection
+detoxify==0.5.2
+
+# PDF Processing
+pdfplumber==0.11.0
+PyPDF2==4.3.1
+
+# Reporting
+reportlab==4.2.2
+
+# Optional LLM
+google-generativeai==0.7.2
+requests==2.32.0
+
+# Data Processing
+numpy==1.26.4
+pandas==2.2.0
+
+# Database (SQLite included in Python)
+

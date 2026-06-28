@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmotionIQ Preview</title>
+  <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="preview.html">
+      <span class="brand-mark"></span>
+      <span>EmotionIQ</span>
+    </a>
+    <nav class="nav">
+      <a href="#live-demo">Analyze</a>
+      <a href="#dashboard-preview">Dashboard</a>
+      <a href="#assistant-preview">Assistant</a>
+    </nav>
+    <button class="icon-button" title="Preview">AI</button>
+  </header>
+
+  <main>
+    <section class="hero product-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Static preview mode</p>
+        <h1>AI Emotion Intelligence Platform</h1>
+        <p class="hero-text">This preview opens without Flask. Start the server to enable real analysis, RAG guidance, chatbot memory, SQLite history, and PDF reports.</p>
+        <div class="hero-actions">
+          <a id="preview-btn" class="primary-button" href="#live-demo">Preview analyzer</a>
+          <a id="liveapp-btn" class="ghost-button" href="http://127.0.0.1:5000">Try live app</a>
+        </div>
+      </div>
+      <div class="signal-panel">
+        <div class="orb-meter" id="hero-orb">
+          <span id="meter-value">72%</span>
+        </div>
+        <div>
+          <p class="metric-label">Emotion intensity</p>
+          <h3 id="hero-emotion">Stressed</h3>
+          <p id="hero-signal">Wellness risk detected. RAG guidance recommends a calm, practical next step.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace-grid" id="live-demo">
+      <div class="analysis-console">
+        <div class="section-heading">
+          <p class="eyebrow">Live AI demo preview</p>
+          <h2>Real-time text intelligence</h2>
+        </div>
+        <div class="toolbar-row">
+          <select id="channel-select" title="Content channel">
+            <option>LinkedIn post</option>
+            <option>Instagram Caption</option>
+            <option>Twitter/X Post</option>
+            <option>YouTube Comment</option>
+            <option>Mental Wellness Journal</option>
+            <option>General Text</option>
+          </select>
+          <button id="sample-btn" class="ghost-button compact">Sample</button>
+          <button id="report-btn" class="ghost-button compact">PDF</button>
+        </div>
+        <textarea id="analysis-input">I feel mentally exhausted and stressed, but I still want to communicate kindly with my team.</textarea>
+        <div class="console-actions">
+          <button id="analyze-btn" class="primary-button">Analyze emotion</button>
+          <span id="live-status" class="status-dot">Preview result loaded</span>
+        </div>
+      </div>
+
+      <aside class="results-panel">
+        <div class="result-card tone-card" id="tone-card" style="border-color:#ffb454">
+          <span class="card-kicker">Dominant tone</span>
+          <h3 id="sentiment-label">Negative</h3>
+          <p id="tone-summary">Stressed signal with low risk toxicity and clear readability.</p>
+        </div>
+        <div class="meter-card">
+          <div id="intensity-ring" class="ring" style="background:conic-gradient(#ffb454 260deg, rgba(255,255,255,.14) 0deg)"><span id="meter-value">0.72</span></div>
+          <div>
+            <span class="card-kicker">Intensity</span>
+            <p>Polarity <strong id="polarity-value">-0.22</strong></p>
+            <p>Subjectivity <strong id="subjectivity-value">0.48</strong></p>
+            <p>Intensity <strong id="intensity-value">0.72</strong></p>
+          </div>
+        </div>
+        <div id="emotion-list" class="emotion-list">
+          <div class="emotion-pill"><span>Stressed</span><strong>86%</strong></div>
+          <div class="emotion-pill"><span>Fear</span><strong>42%</strong></div>
+          <div class="emotion-pill"><span>Neutral</span><strong>21%</strong></div>
+        </div>
+        <div id="backend-box" class="rag-box">
+          <span class="card-kicker">AI stack</span>
+          <p>VADER, HuggingFace emotion adapter, Detoxify adapter, SentenceTransformers + FAISS RAG, Gemini-ready assistant.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="insight-grid" id="dashboard-preview">
+      <article class="wide-panel">
+        <div class="section-heading">
+          <p class="eyebrow">RAG + Gemini ready</p>
+          <h2>Contextual guidance</h2>
+        </div>
+        <div class="suggestions-list">
+          <div class="suggestion">The message contains wellness risk signals around stress and exhaustion.</div>
+          <div class="suggestion">Choose one small recovery step before responding: water, breathing, a short break, or asking for support.</div>
+          <div class="suggestion">For LinkedIn, keep the tone professional but human and make the takeaway practical.</div>
+        </div>
+        <div class="rag-box">
+          <span class="card-kicker">Retrieved knowledge</span>
+          <p><strong>mental_wellness.txt</strong>: Burnout often appears as exhaustion, reduced motivation, irritability, and feeling mentally overloaded.</p>
+        </div>
+      </article>
+
+      <article class="wide-panel">
+        <div class="section-heading">
+          <p class="eyebrow">AI analytics</p>
+          <h2>Dashboard preview</h2>
+        </div>
+        <div class="dashboard-grid">
+          <article class="stat-panel"><span class="card-kicker">Total analyses</span><strong>128</strong></article>
+          <article class="stat-panel"><span class="card-kicker">Stress rate</span><strong>18%</strong></article>
+          <article class="stat-panel"><span class="card-kicker">Avg toxicity</span><strong>0.07</strong></article>
+        </div>
+      </article>
+    </section>
+
+    <section class="feature-band" id="assistant-preview">
+      <div class="feature-card">
+        <span>01</span>
+        <h3>Emotion Detection</h3>
+        <p>Joy, sadness, anger, fear, surprise, neutral, stress, burnout, and motivation signals.</p>
+      </div>
+      <div class="feature-card">
+        <span>02</span>
+        <h3>RAG Assistant</h3>
+        <p>Retrieves emotional wellness context before generating guidance.</p>
+      </div>
+      <div class="feature-card">
+        <span>03</span>
+        <h3>Toxicity Analytics</h3>
+        <p>Flags hostile, offensive, and cyberbullying-style language.</p>
+      </div>
+      <div class="feature-card">
+        <span>04</span>
+        <h3>Gemini Integration</h3>
+        <p>Uses API-based LLM output when `GEMINI_API_KEY` is configured.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="static/js/app.js"></script>
+  <script>
+    const canvas = document.querySelector("#neural-bg");
+    if (canvas && window.THREE) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 1000);
+      camera.position.z = 58;
+      const geometry = new THREE.BufferGeometry();
+      const positions = [];
+      for (let i = 0; i < 260; i += 1) {
+        positions.push((Math.random() - 0.5) * 120, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80);
+      }
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ color: 0x37d99e, size: 0.42, transparent: true, opacity: 0.72 }));
+      scene.add(particles);
+      function resize() {
+        renderer.setSize(innerWidth, innerHeight);
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+      }
+      addEventListener("resize", resize);
+      resize();
+      function animate() {
+        particles.rotation.y += 0.0009;
+        particles.rotation.x += 0.00035;
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>

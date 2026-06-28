@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Analyze | AI Emotion Intelligence Platform{% endblock %}
+{% block content %}
+<section class="hero product-shell">
+  <div class="hero-copy">
+    <p class="eyebrow">RAG-powered emotional analytics</p>
+    <h1>AI Emotion Intelligence Platform</h1>
+    <p class="hero-text">Analyze social posts, private reflections, and human communication for sentiment, emotion, toxicity, and wellness signals.</p>
+    <div class="hero-actions">
+      <a class="primary-button" href="#live-demo">Start analysis</a>
+      <a class="ghost-button" href="/dashboard">View dashboard</a>
+    </div>
+  </div>
+  <div class="signal-panel">
+    <div class="orb-meter" id="hero-orb">
+      <span id="meter-value">0%</span>
+    </div>
+    <div>
+      <p class="metric-label">Live emotion intensity</p>
+      <h3 id="hero-emotion">Ready</h3>
+      <p id="hero-signal">Type a message and watch the model respond in real time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="workspace-grid" id="live-demo">
+  <div class="analysis-console">
+    <div class="section-heading">
+      <p class="eyebrow">Live AI demo</p>
+      <h2>Real-time text intelligence</h2>
+    </div>
+    <div class="toolbar-row">
+      <select id="channel-select" title="Content channel">
+        <option value="general">General message</option>
+        <option value="Instagram">Instagram caption</option>
+        <option value="LinkedIn">LinkedIn post</option>
+        <option value="Twitter">X / Twitter post</option>
+        <option value="YouTube">YouTube comment</option>
+      </select>
+      <select id="personality-select" title="AI personality mode">
+        <option value="friendly_ai">😊 Friendly AI</option>
+        <option value="supportive_coach">🏆 Supportive Coach</option>
+        <option value="professional_analyst">📊 Professional Analyst</option>
+        <option value="wellness_guide">🧘 Wellness Guide</option>
+        <option value="motivational_mentor">🚀 Motivational Mentor</option>
+      </select>
+      <button class="ghost-button compact" id="sample-btn">Sample</button>
+      <button class="ghost-button compact" id="report-btn">PDF</button>
+    </div>
+    <textarea id="analysis-input" placeholder="Paste a caption, comment, message, or reflection..."></textarea>
+    <div class="console-actions">
+      <button class="primary-button" id="analyze-btn">Analyze emotion</button>
+      <span class="status-dot" id="live-status">Waiting for input</span>
+    </div>
+  </div>
+
+  <aside class="results-panel">
+    <div class="result-card tone-card">
+      <span class="card-kicker">Dominant tone</span>
+      <h3 id="sentiment-label">Neutral</h3>
+      <p id="tone-summary">No analysis yet.</p>      <div id="sentiment-reasoning" style="margin-top: 12px; font-size: 0.9rem; color: #b7bac6; line-height: 1.5;"></div>    </div>
+    <div class="meter-card">
+      <div class="ring" id="intensity-ring">
+        <span id="meter-emoji">😐</span>
+        <span id="intensity-value">0.00</span>
+      </div>
+      <div>
+        <span class="card-kicker">Intensity & Tone</span>
+        <p><span id="meter-value">0%</span></p>
+        <p>Polarity <strong id="polarity-value">0.00</strong></p>
+        <p>Subjectivity <strong id="subjectivity-value">0.00</strong></p>
+      </div>
+    </div>
+    <div class="emotion-list" id="emotion-list"></div>
+    <div class="rag-box" id="backend-box">
+      <span class="card-kicker">AI stack</span>
+      <p>VADER + pretrained emotion/toxicity adapters + lightweight RAG.</p>
+    </div>
+  </aside>
+</section>
+
+<section class="insight-grid">
+  <article class="wide-panel">
+    <div class="section-heading">
+      <p class="eyebrow">RAG + AI suggestions</p>
+      <h2>Contextual guidance</h2>
+    </div>
+    <div id="suggestions-list" class="suggestions-list">
+      <p class="empty-state">Suggestions will appear after analysis.</p>
+    </div>
+    <div class="rag-box" id="rag-box">
+      <span class="card-kicker">Retrieved knowledge</span>
+      <p>Local knowledge snippets will support the assistant response.</p>
+    </div>
+  </article>
+
+  <article class="wide-panel">
+    <div class="section-heading">
+      <p class="eyebrow">AI analytics</p>
+      <h2>Emotion dashboard preview</h2>
+    </div>
+    <div class="chart-grid">
+      <canvas id="sentimentChart"></canvas>
+      <canvas id="timelineChart"></canvas>
+    </div>
+  </article>
+</section>
+
+<section class="feature-band">
+  <div class="feature-card">
+    <span>01</span>
+    <h3>Emotion Detection</h3>
+    <p>Happy, sad, angry, fear, motivated, lonely, burnout, stressed, and neutral signals.</p>
+  </div>
+  <div class="feature-card">
+    <span>02</span>
+    <h3>Wellness Monitoring</h3>
+    <p>Flags stress, anxiety, loneliness, burnout, and low mood language for empathetic responses.</p>
+  </div>
+  <div class="feature-card">
+    <span>03</span>
+    <h3>RAG Assistant</h3>
+    <p>Retrieves local wellness and communication knowledge before generating guidance.</p>
+  </div>
+  <div class="feature-card">
+    <span>04</span>
+    <h3>Social Intelligence</h3>
+    <p>Tunes feedback for LinkedIn, Instagram, X/Twitter, YouTube, and general writing.</p>
+  </div>
+</section>
+{% endblock %}

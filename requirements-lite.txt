@@ -1,0 +1,7 @@
+Flask==3.0.3
+gunicorn==21.2.0
+vaderSentiment==3.3.2
+textblob==0.18.0.post0
+reportlab==4.2.2
+python-dotenv==1.0.0
+werkzeug==3.0.1
